@@ -1,0 +1,28 @@
+$breakpoint-tablet: 768px;
+$breakpoint-tablet-lg: 1024px;
+$breakpoint-desktop: 1440px;
+$breakpoint-desktop-lg: 1600px;
+
+@mixin tablet {
+  @media only screen and (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin tabletLg {
+  @media only screen and (min-width: $breakpoint-tablet-lg) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media only screen and (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin desktopLg {
+  @media only screen and (min-width: $breakpoint-desktop-lg) {
+    @content;
+  }
+}
