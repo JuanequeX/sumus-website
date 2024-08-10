@@ -7,8 +7,8 @@ const Home = () => (
       <a href="https://www.instagram.com/sumus.mx/" target="_blank" rel="noreferrer">
         <Image
             src={sumusImage}
-            width={500}
-            height={500}
+            width={550}
+            height={550}
             alt="sumus"
           />
       </a>
