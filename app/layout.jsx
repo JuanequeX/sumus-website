@@ -5,7 +5,7 @@ const oswald = Oswald({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Sumus",
-  description: "Sumus is a modern software consulting software startup native to Colima. ✨",
+  description: "Sumus is a software company from Colima building modern digital products. ✨",
 };
 
 export default function RootLayout({ children }) {
