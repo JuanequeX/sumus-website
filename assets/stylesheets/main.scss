@@ -1,11 +1,5 @@
-@import
-  'vendors/tailwind';
-
-@import
-  'layout/body';
-
-  @import
-  'abstracts/mixins';
-
-@import
- 'components/home';
+// Partials that need the breakpoint mixins pull them in themselves:
+//   @use '../abstracts/mixins' as *;
+@use 'vendors/tailwind';
+@use 'layout/body';
+@use 'components/home';

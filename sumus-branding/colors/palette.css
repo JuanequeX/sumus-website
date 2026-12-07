@@ -1,0 +1,10 @@
+/* Paleta oficial de Sumus (la hoja de paleta y tipografía). */
+:root {
+  --sumus-hueso: #EAEAEA;
+  --sumus-carbon: #313130;
+  --sumus-arena: #EFDAC6;
+  --sumus-azul-real: #0C3191;
+
+  /* Tomado del banner de cromo verde; no está en la hoja oficial. */
+  --sumus-verde-cromo: #609964;
+}

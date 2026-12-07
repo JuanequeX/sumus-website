@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 330" font-family="Roboto, Arial, sans-serif">
+<rect width="992" height="330" fill="#FFFFFF"/>
+<text x="48" y="64" font-family="Oswald, Impact, sans-serif" font-size="32" font-weight="600" fill="#313130">Paleta de Sumus</text>
+<rect x="48" y="96" width="160" height="160" rx="12" fill="#EAEAEA" stroke="#CFCCC4"/>
+<text x="48" y="284" font-size="18" font-weight="500" fill="#313130">Hueso</text>
+<text x="48" y="308" font-family="Roboto Mono, monospace" font-size="15" fill="#5A5955">#EAEAEA</text>
+<rect x="232" y="96" width="160" height="160" rx="12" fill="#313130"/>
+<text x="232" y="284" font-size="18" font-weight="500" fill="#313130">Carbón</text>
+<text x="232" y="308" font-family="Roboto Mono, monospace" font-size="15" fill="#5A5955">#313130</text>
+<rect x="416" y="96" width="160" height="160" rx="12" fill="#EFDAC6"/>
+<text x="416" y="284" font-size="18" font-weight="500" fill="#313130">Arena</text>
+<text x="416" y="308" font-family="Roboto Mono, monospace" font-size="15" fill="#5A5955">#EFDAC6</text>
+<rect x="600" y="96" width="160" height="160" rx="12" fill="#0C3191"/>
+<text x="600" y="284" font-size="18" font-weight="500" fill="#313130">Azul real</text>
+<text x="600" y="308" font-family="Roboto Mono, monospace" font-size="15" fill="#5A5955">#0C3191</text>
+<rect x="784" y="96" width="160" height="160" rx="12" fill="#609964"/>
+<text x="784" y="284" font-size="18" font-weight="500" fill="#313130">Verde cromo</text>
+<text x="784" y="308" font-family="Roboto Mono, monospace" font-size="15" fill="#5A5955">#609964 · no oficial</text>
+</svg>
