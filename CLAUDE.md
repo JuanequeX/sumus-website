@@ -4,25 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Company landing page for Sumus, a software company based in Colima that builds software products such as [wallet.sumus.mx](https://wallet.sumus.mx). Next.js 14 (App Router), React 18, plain JavaScript/JSX (no TypeScript). Deployed on Vercel.
+Company landing page for Sumus, a software company based in Colima that builds software products such as [wallet.sumus.mx](https://wallet.sumus.mx). Next.js 16 (App Router, Turbopack for dev and build), React 19, Node ≥ 20.9, plain JavaScript/JSX (no TypeScript). Deployed to GitHub Pages at sumus.mx (custom domain) by `.github/workflows/deploy.yml`: every PR runs lint + build; pushes to `main` also deploy.
 
 ## Commands
 
 ```bash
 npm install      # dependencies (npm; package-lock.json is committed)
 npm run dev      # dev server at http://localhost:3000
-npm run build    # production build — the main correctness check
-npm run start    # serve the production build
-npm run lint     # next lint
+npm run build    # static export to ./out — the main correctness check
+npm run lint     # eslint . (flat config in eslint.config.mjs, eslint-config-next core-web-vitals)
 ```
 
-There is no test suite. ESLint is not configured yet (no `.eslintrc`, no `eslint` dependency), so `npm run lint` will launch Next's interactive setup prompt on first run rather than linting.
+There is no test suite. `next lint` no longer exists in Next 16; lint runs through the ESLint CLI directly.
 
 ## Architecture
 
-- `app/` — App Router. `layout.jsx` sets site metadata, loads the Oswald font via `next/font/google` on `<body>`, and imports the single global stylesheet. `page.jsx` is the home page.
-- `assets/images/` — images imported statically into components (e.g. `import img from "@/assets/images/sumus.png"` for `next/image`). `public/` only holds unused Next.js boilerplate SVGs.
+The site is a fully static export (`output: "export"` in `next.config.mjs`) because GitHub Pages only serves files. Nothing that needs a server works: no API routes, Server Actions, middleware, ISR, cookies/headers, or dynamic routes without `generateStaticParams`. Metadata routes like `app/manifest.js` need `export const dynamic = "force-static"`, and `next/image` runs with `images.unoptimized`.
+
+- `app/` — App Router. `layout.jsx` sets site metadata, loads the Oswald font via `next/font/google` on `<body>`, and imports the single global stylesheet. `page.jsx` is the home page. Favicons and mobile icons use Next file conventions in `app/` (`favicon.ico`, `icon.svg`, `apple-icon.png`, `manifest.js` → `/manifest.webmanifest`, which points to `public/icons/`), all copied from `sumus-branding/icons/`. Turbopack rejects `.ico` files whose embedded PNGs lack an alpha channel; `app/favicon.ico` was re-encoded as RGBA for that reason.
+- `assets/images/` — images imported statically into components (e.g. `import img from "@/assets/images/sumus.png"` for `next/image`). `public/icons/` holds the PWA manifest icons; the other files in `public/` are unused Next.js boilerplate SVGs.
 - `@/*` path alias maps to the repo root (`jsconfig.json`).
+- `sumus-branding/` — Sumus brand kit (logos, icons, palette, fonts, references), documented in its own `README.md`. Use it as the source for brand colors, logos and favicons. `references/third-party/` (the agency-signed launch story) is intentionally kept out of the repo.
 
 ### Styling
 
@@ -33,4 +35,4 @@ Styling is SCSS-first with Tailwind layered in, all compiled through one entry p
 - `abstracts/_mixins.scss` — responsive breakpoint mixins (`tablet` 768px, `tabletLg` 1024px, `desktop` 1440px, `desktopLg` 1600px), mobile-first `min-width`
 - `components/` — per-component partials (e.g. `_home.scss`)
 
-New partials must be added to `main.scss`. Partials using the breakpoint mixins must be imported after `abstracts/mixins` (components are, layout currently is not). Tailwind's `content` globs cover `app/`, `components/`, and `pages/`.
+New partials must be added to `main.scss` with `@use` (Sass `@import` is deprecated). Module scope applies: a partial that needs the breakpoint mixins must `@use '../abstracts/mixins' as *;` itself. Tailwind's `content` globs cover `app/`, `components/`, and `pages/`.

@@ -1,0 +1,52 @@
+{
+  "oficial": [
+    {
+      "nombre": "Hueso",
+      "hex": "#EAEAEA",
+      "rgb": [
+        234,
+        234,
+        234
+      ]
+    },
+    {
+      "nombre": "Carbón",
+      "hex": "#313130",
+      "rgb": [
+        49,
+        49,
+        48
+      ]
+    },
+    {
+      "nombre": "Arena",
+      "hex": "#EFDAC6",
+      "rgb": [
+        239,
+        218,
+        198
+      ]
+    },
+    {
+      "nombre": "Azul real",
+      "hex": "#0C3191",
+      "rgb": [
+        12,
+        49,
+        145
+      ]
+    }
+  ],
+  "no_oficial": [
+    {
+      "nombre": "Verde cromo",
+      "hex": "#609964",
+      "rgb": [
+        96,
+        153,
+        100
+      ],
+      "nota": "Tomado del banner de cromo verde; no está en la hoja oficial"
+    }
+  ]
+}

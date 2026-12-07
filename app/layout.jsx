@@ -8,6 +8,10 @@ export const metadata = {
   description: "Sumus is a software company from Colima building modern digital products. ✨",
 };
 
+export const viewport = {
+  themeColor: "#313130",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
